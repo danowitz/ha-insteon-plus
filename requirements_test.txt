@@ -1,0 +1,5 @@
+pytest-homeassistant-custom-component
+pyinsteon==1.8.1
+async_timeout
+aiofiles
+pyserial-asyncio

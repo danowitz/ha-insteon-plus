@@ -1,0 +1,11 @@
+{
+  "domain": "insteon_plus",
+  "name": "Insteon Plus",
+  "codeowners": ["@danowitz"],
+  "dependencies": ["insteon"],
+  "documentation": "https://github.com/danowitz/ha-insteon-plus",
+  "issue_tracker": "https://github.com/danowitz/ha-insteon-plus/issues",
+  "iot_class": "local_push",
+  "requirements": [],
+  "version": "0.1.0"
+}

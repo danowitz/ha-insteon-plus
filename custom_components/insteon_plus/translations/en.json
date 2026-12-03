@@ -1,0 +1,114 @@
+{
+  "services": {
+    "send_raw": {
+      "name": "Send raw Insteon command",
+      "description": "Send one direct standard or extended Insteon message to a device and return the replies. Protected addresses are always refused; link-database and memory writes need allow_aldb_write.",
+      "fields": {
+        "address": {
+          "name": "Address",
+          "description": "Device address, e.g. AA.BB.CC."
+        },
+        "cmd1": {
+          "name": "cmd1",
+          "description": "Command byte, decimal or 0x hex."
+        },
+        "cmd2": {
+          "name": "cmd2",
+          "description": "Second command byte."
+        },
+        "user_data": {
+          "name": "User data",
+          "description": "Up to 14 bytes; makes the message extended."
+        },
+        "checksum": {
+          "name": "Checksum",
+          "description": "auto/v1 = standard extended checksum in D14, crc = i2cs CRC, none = send as given."
+        },
+        "wait": {
+          "name": "Wait",
+          "description": "Seconds to collect replies."
+        },
+        "allow_aldb_write": {
+          "name": "Allow link/memory writes",
+          "description": "Required for commands that change a device's link database or memory."
+        }
+      }
+    },
+    "fast_scene_on": {
+      "name": "Fast modem scene on",
+      "description": "Broadcast a modem scene, let the modem finish its own cleanups, then set member states from the cached link table. No per-device status requests.",
+      "fields": {
+        "group": {
+          "name": "Group",
+          "description": "Modem group (scene) number."
+        },
+        "fast": {
+          "name": "Fast",
+          "description": "Send fast on (0x12, ignore ramp rate) instead of on (0x11)."
+        },
+        "hold_traffic": {
+          "name": "Hold other traffic",
+          "description": "Buffer other Insteon commands until the modem reports its cleanups are done (overrides the configured default)."
+        }
+      }
+    },
+    "fast_scene_off": {
+      "name": "Fast modem scene off",
+      "description": "Like fast_scene_on, for scene off.",
+      "fields": {
+        "group": {
+          "name": "Group",
+          "description": "Modem group (scene) number."
+        },
+        "fast": {
+          "name": "Fast",
+          "description": "Send fast off (0x14)."
+        },
+        "hold_traffic": {
+          "name": "Hold other traffic",
+          "description": "Buffer other Insteon commands until the modem's cleanups finish."
+        }
+      }
+    },
+    "fast_on": {
+      "name": "Fast on",
+      "description": "Fast on (0x12) for a dimmable Insteon device: jumps to the level, ignoring ramp rate.",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "Insteon light entity."
+        },
+        "address": {
+          "name": "Address",
+          "description": "Device address instead of an entity."
+        },
+        "group": {
+          "name": "Group",
+          "description": "Device group (button); 0 = main load."
+        },
+        "on_level": {
+          "name": "On level",
+          "description": "1-255."
+        }
+      }
+    },
+    "fast_off": {
+      "name": "Fast off",
+      "description": "Fast off (0x14) for a dimmable Insteon device.",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "Insteon light entity."
+        },
+        "address": {
+          "name": "Address",
+          "description": "Device address instead of an entity."
+        },
+        "group": {
+          "name": "Group",
+          "description": "Device group (button); 0 = main load."
+        }
+      }
+    }
+  }
+}
