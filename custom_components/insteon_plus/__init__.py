@@ -159,7 +159,8 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     if conf is None:
         return True
 
-    version = engine.pyinsteon_version()
+    # importlib.metadata reads files; keep it off the event loop
+    version = await hass.async_add_executor_job(engine.pyinsteon_version)
     if version not in TESTED_PYINSTEON_VERSIONS and not conf[CONF_ALLOW_UNTESTED_PYINSTEON]:
         _LOGGER.error(
             "insteon_plus: pyinsteon %s is not a tested version (%s); services not registered. "
